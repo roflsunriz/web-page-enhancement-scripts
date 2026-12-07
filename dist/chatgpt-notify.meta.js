@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         chat-gpt-notify
 // @namespace    chatGptNotify
-// @version      2.2.1
+// @version      2.2.2
 // @author       roflsunriz
 // @description  Notify when ChatGPT generation is complete.
 // @license      MIT
-// @icon         https://chat.openai.com/favicon.ico
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=chatgpt.com
 // @downloadURL  https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/chatgpt-notify.user.js
 // @updateURL    https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/chatgpt-notify.meta.js
 // @match        https://chatgpt.com/*

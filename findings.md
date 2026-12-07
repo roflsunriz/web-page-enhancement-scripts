@@ -9,6 +9,7 @@
 
 - 管理設定だけのcommitはrepo versionだけを上げ、userscript実体を変えたときだけ個別versionを上げる。`vite.config.ts` が版の正本で、d-animeの表示versionはbuild時生成のため手編集しない。
 - 新規scriptはsourceだけでなく `scripts/build-all.mjs`、Vite config、README、userscripts一覧へ接続する。`dist` の再生成差分を機能変更と混同しない。
+- userscriptの `@icon` は `scripts/userscript-icons.ts` の `userscriptIcons` に集約し、faviconは `google.com/s2`、専用アイコンは `data:` のSVGで持つ。`https://chat.openai.com/favicon.ico` は404のため使わない。個別distの再生成は `bunx --no-install vite build --mode <script-key>` を使い、存在しないmodeを渡すと既定のd-animeへ落ちて `emptyOutDir` が有効になりdist全体を消す。
 - apkcubeの広告検知bait自体をCSSで隠すと検知を発火する。配信domain由来要素だけを隠し、公式assetは日付世代+manifest/hashで保存する。document-startではdocumentElement不在を考慮する。
 - Google Playの公開ページには端末別APKのURLがなく、App Bundleから端末構成別に生成される。Play詳細URLの`id`だけを検証してAPKCube公式`/apk-downloader?url=<package>`へ渡す。2026-10-24時点の公式画面では`arch=universal&langs=all`が両ARM・全言語のUniversal APKS指定で、詳細設定は同画面の`#download-options`にある。
 - APKCubeの安全・著作権／低評価拒否は公式bundleの`APP_BLACKLISTED`／`LOW_RATING_BLOCKED`、downloader応答の`reason`、warning noticeで識別する。Google Play上でdownloader HTMLを先読みし、拒否対象なら代替を照合してパネルの行先を差し替える。アプリ詳細のnoticeは`rounded-sm`、downloader内は`rounded-none`のため角丸classを条件にしない。代替はAPKMirrorの厳密package検索、APKPure公式Android APIの`version_list[].package_name`と`asset_usability`、Uptodown downloadページのGoogle Play IDを2026-10-24時点で照合する。確認できた候補からAPKPure、Uptodown、APKMirrorの順で選ぶ。検索結果URLだけでは存在根拠にしない。

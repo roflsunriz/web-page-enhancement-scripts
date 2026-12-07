@@ -3,41 +3,9 @@ import monkey, { MonkeyUserScript } from 'vite-plugin-monkey';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { nicoNativeImportPlugin } from './scripts/nico-native-import-plugin.js';
+import { userscriptIcons } from './scripts/userscript-icons';
 
 const dir = dirname(fileURLToPath(import.meta.url));
-
-const createSvgDataIcon = (svg: string) =>
-  `data:image/svg+xml,${encodeURIComponent(svg)}`;
-
-const imageCollectorIcon = createSvgDataIcon(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f766e"/>
-  <path d="M14 18h36v25H14z" fill="#ecfeff"/>
-  <path d="M18 38l9-10 7 7 5-6 9 9v3H18z" fill="#14b8a6"/>
-  <circle cx="42" cy="25" r="4" fill="#f59e0b"/>
-  <path d="M32 46V24" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-  <path d="M23 37l9 10 9-10" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-`);
-
-const mangaViewerIcon = createSvgDataIcon(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <path d="M13 17c7-3 13-3 19 2v32c-6-5-12-6-19-2z" fill="#eff6ff"/>
-  <path d="M32 19c6-5 12-5 19-2v32c-7-4-13-3-19 2z" fill="#dbeafe"/>
-  <path d="M32 19v32" stroke="#1e40af" stroke-width="3" stroke-linecap="round"/>
-  <path d="M18 26c3-1 6-1 9 1M18 34c3-1 6-1 9 1M37 27c3-1 6-1 9 1M37 35c3-1 6-1 9 1" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
-</svg>
-`);
-
-const videoScreenOffDetectionBlockerIcon = createSvgDataIcon(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <rect x="11" y="18" width="42" height="28" rx="5" fill="#e0f2fe"/>
-  <path d="M28 25v14l12-7z" fill="#0f172a"/>
-  <path d="M15 49 49 15" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
-</svg>
-`);
 
 const createUserscriptPlugin = (entry: string, fileName: string, meta: MonkeyUserScript) =>
   monkey({
@@ -61,7 +29,7 @@ const createUserscriptPlugin = (entry: string, fileName: string, meta: MonkeyUse
 const autoPageReloadMeta: MonkeyUserScript = {
   name: 'auto-page-reload',
   namespace: 'autoPageReload',
-  version: '1.3.0',
+  version: '1.3.1',
   description: 'Reload selected delivery tracking and console pages at a configurable interval.',
   author: 'roflsunriz',
   match: [
@@ -73,6 +41,7 @@ const autoPageReloadMeta: MonkeyUserScript = {
   grant: ['GM_getValue', 'GM_setValue', 'GM_registerMenuCommand'],
   noframes: true,
   'run-at': 'document-idle',
+  icon: userscriptIcons.pageReload,
   updateURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/auto-page-reload.meta.js',
   downloadURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/auto-page-reload.user.js',
 };
@@ -99,7 +68,7 @@ const apkcubeDirectDownloadMeta: MonkeyUserScript = {
   sandbox: 'raw',
   'inject-into': 'page',
   'run-at': 'document-start',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=apkcube.com',
+  icon: userscriptIcons.apkcube,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/apkcube-direct-download.meta.js',
   downloadURL:
@@ -120,7 +89,7 @@ const bilibiliJpLocalizeMeta: MonkeyUserScript = {
     'https://search.bilibili.com/*',
   ],
   grant: ['GM_getValue', 'GM_setValue', 'GM_registerMenuCommand'],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=bilibili.com',
+  icon: userscriptIcons.bilibili,
   'run-at': 'document-idle',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/bilibili-jp-localize.meta.js',
@@ -131,7 +100,7 @@ const bilibiliJpLocalizeMeta: MonkeyUserScript = {
 const chatgptNotifyMeta: MonkeyUserScript = {
   name: 'chat-gpt-notify',
   namespace: 'chatGptNotify',
-  version: '2.2.1',
+  version: '2.2.2',
   description: 'Notify when ChatGPT generation is complete.',
   author: 'roflsunriz',
   match: [
@@ -145,7 +114,7 @@ const chatgptNotifyMeta: MonkeyUserScript = {
     'GM_getValue',
     'GM_registerMenuCommand',
   ],
-  icon: 'https://chat.openai.com/favicon.ico',
+  icon: userscriptIcons.chatgpt,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/chatgpt-notify.meta.js',
@@ -174,7 +143,7 @@ const danimeCfRankingMeta: MonkeyUserScript = {
     'nicovideo.jp',
     '*.nicovideo.jp',
   ],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=animestore.docomo.ne.jp',
+  icon: userscriptIcons.danime,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/d-anime-cf-ranking.meta.js',
@@ -204,7 +173,7 @@ const danimeMeta: MonkeyUserScript = {
     '*.nicovideo.jp',
     'public.nvcomment.nicovideo.jp',
   ],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=animestore.docomo.ne.jp',
+  icon: userscriptIcons.danime,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/d-anime-nico-comment-renderer.meta.js',
@@ -223,7 +192,7 @@ const fanboxFloatingMenuMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/fanbox-floating-menu.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/fanbox-floating-menu.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=fanbox.cc',
+  icon: userscriptIcons.fanbox,
   'run-at': 'document-idle',
 };
 
@@ -239,7 +208,7 @@ const fanboxPaginationHelperMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/fanbox-pagination-helper.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/fanbox-pagination-helper.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=fanbox.cc',
+  icon: userscriptIcons.fanbox,
   'run-at': 'document-idle',
 };
 
@@ -248,7 +217,7 @@ const gifDirectLinkCopierMeta: MonkeyUserScript = {
   namespace: 'gifDirectLinkCopier',
   updateURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/gif-direct-link-copier.meta.js',
   downloadURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/gif-direct-link-copier.user.js',
-  version: '1.0.0',
+  version: '1.0.1',
   description:
     'Copy published GIF media URLs from GIPHY, Tenor and Imgur; label MP4/WebM fallbacks.',
   author: 'roflsunriz',
@@ -261,6 +230,7 @@ const gifDirectLinkCopierMeta: MonkeyUserScript = {
   ],
   grant: ['GM_setClipboard'],
   noframes: true,
+  icon: userscriptIcons.gifDirectLink,
   'run-at': 'document-idle',
 };
 
@@ -281,7 +251,7 @@ const hfDownloadCommandCopierMeta: MonkeyUserScript = {
     'https://huggingface.co/settings*',
   ],
   grant: ['GM_setClipboard'],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=huggingface.co',
+  icon: userscriptIcons.huggingface,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/hf-download-command-copier.meta.js',
@@ -336,8 +306,8 @@ const imageCollectorMeta: MonkeyUserScript = {
     'GM_registerMenuCommand',
     'unsafeWindow',
   ],
-  icon: imageCollectorIcon,
-  icon64: imageCollectorIcon,
+  icon: userscriptIcons.imageCollector,
+  icon64: userscriptIcons.imageCollector,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/image-collector.meta.js',
   downloadURL:
@@ -356,7 +326,7 @@ const imgurDirectLinkCopierMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/imgur-direct-link.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/imgur-direct-link.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=imgur.com',
+  icon: userscriptIcons.imgur,
 };
 
 const khinsiderDirectLinkSaverMeta: MonkeyUserScript = {
@@ -379,7 +349,7 @@ const khinsiderDirectLinkSaverMeta: MonkeyUserScript = {
     'vgmtreasurechest.com',
     '*.vgmtreasurechest.com',
   ],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=downloads.khinsider.com',
+  icon: userscriptIcons.khinsider,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/khinsider-direct-link-saver.meta.js',
@@ -435,8 +405,8 @@ const mangaViewerMeta: MonkeyUserScript = {
     'GM_xmlhttpRequest',
   ],
   connect: ['*'],
-  icon: mangaViewerIcon,
-  icon64: mangaViewerIcon,
+  icon: userscriptIcons.mangaViewer,
+  icon64: userscriptIcons.mangaViewer,
   'run-at': 'document-start',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/manga-viewer.meta.js',
@@ -468,7 +438,7 @@ const nativeVideoVolumeSetterMeta: MonkeyUserScript = {
   ],
   grant: ['GM_getValue', 'GM_setValue', 'GM_registerMenuCommand'],
   'run-at': 'document-end',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=videojs.com',
+  icon: userscriptIcons.nativeVideo,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/native-video-volume-setter.meta.js',
   downloadURL:
@@ -485,7 +455,7 @@ const nicoMobileSwipeFullscreenMeta: MonkeyUserScript = {
   grant: 'none',
   noframes: true,
   'run-at': 'document-end',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=nicovideo.jp',
+  icon: userscriptIcons.nico,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/nico-mobile-swipe-fullscreen.meta.js',
   downloadURL:
@@ -495,11 +465,12 @@ const nicoMobileSwipeFullscreenMeta: MonkeyUserScript = {
 const videoSwipeFullscreenMeta: MonkeyUserScript = {
   name: 'video-swipe-fullscreen',
   namespace: 'videoSwipeFullscreen',
-  version: '1.0.1',
+  version: '1.0.2',
   description: 'Webページの動画を上スワイプで横画面全画面、下スワイプで復元。サイト別無効化に対応',
   author: 'roflsunriz',
   match: ['http://*/*', 'https://*/*'],
   grant: ['GM_getValue', 'GM_setValue', 'GM_registerMenuCommand'],
+  icon: userscriptIcons.videoSwipe,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/video-swipe-fullscreen.meta.js',
@@ -520,7 +491,7 @@ const nicoPlayerPremiumControlsMeta: MonkeyUserScript = {
   'run-at': 'document-start',
   noframes: true,
   license: 'MIT',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=nicovideo.jp',
+  icon: userscriptIcons.nico,
   updateURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/nico-player-premium-controls.meta.js',
   downloadURL: 'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/nico-player-premium-controls.user.js',
 };
@@ -537,7 +508,7 @@ const trickcalToolSweepMeta: MonkeyUserScript = {
     'GM_setValue',
     'GM_registerMenuCommand',
   ],
-  icon: 'https://trickcal.nossite.com/assets/favicons/favicon.png',
+  icon: userscriptIcons.trickcal,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/trickcal-tool-sweep.meta.js',
@@ -557,7 +528,7 @@ const twitterCleanTimelineMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-clean-timeline.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-clean-timeline.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=x.com',
+  icon: userscriptIcons.x,
   'run-at': 'document-start',
 };
 
@@ -574,7 +545,7 @@ const twitterCleanUIMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-clean-ui.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-clean-ui.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=x.com',
+  icon: userscriptIcons.x,
 };
 
 const twitterFullSizeImageMeta: MonkeyUserScript = {
@@ -588,7 +559,7 @@ const twitterFullSizeImageMeta: MonkeyUserScript = {
     'https://ton.twimg.com/media/*',
   ],
   'run-at': 'document-start',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=twitter.com',
+  icon: userscriptIcons.twitter,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-full-size-image.meta.js',
   downloadURL:
@@ -606,7 +577,7 @@ const twitterNativeContextMenuMeta: MonkeyUserScript = {
   sandbox: 'raw',
   'inject-into': 'page',
   'run-at': 'document-start',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=x.com',
+  icon: userscriptIcons.x,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-native-context-menu.meta.js',
   downloadURL:
@@ -640,7 +611,7 @@ const twitterThreadCopierMeta: MonkeyUserScript = {
     'GM.setValue',
     'GM.deleteValue',
   ],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=twitter.com',
+  icon: userscriptIcons.twitter,
   'run-at': 'document-idle',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/twitter-thread-copier.meta.js',
@@ -660,8 +631,8 @@ const videoScreenOffDetectionBlockerMeta: MonkeyUserScript = {
   sandbox: 'raw',
   'inject-into': 'page',
   'run-at': 'document-start',
-  icon: videoScreenOffDetectionBlockerIcon,
-  icon64: videoScreenOffDetectionBlockerIcon,
+  icon: userscriptIcons.videoScreenOff,
+  icon64: userscriptIcons.videoScreenOff,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/video-screen-off-detection-blocker.meta.js',
   downloadURL:
@@ -678,7 +649,7 @@ const xAutoSpamReporterMeta: MonkeyUserScript = {
   match: ['https://twitter.com/*', 'https://x.com/*'],
   grant: ['GM_registerMenuCommand'],
   'run-at': 'document-end',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=x.com',
+  icon: userscriptIcons.x,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/x-auto-spam-reporter.meta.js',
   downloadURL:
@@ -693,7 +664,7 @@ const xCommunityNoteCloseMeta: MonkeyUserScript = {
   author: 'roflsunriz',
   match: ['https://twitter.com/*', 'https://x.com/*'],
   'run-at': 'document-end',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=x.com',
+  icon: userscriptIcons.x,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/x-community-note-close.meta.js',
   downloadURL:
@@ -709,7 +680,7 @@ const yahooMailAdCleanerMeta: MonkeyUserScript = {
   author: 'roflsunriz',
   match: ['https://mail.yahoo.co.jp/*'],
   grant: [],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=mail.yahoo.co.jp',
+  icon: userscriptIcons.yahooMail,
   'run-at': 'document-start',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/yahoo-mail-ad-cleaner.meta.js',
@@ -725,7 +696,7 @@ const yahooMailMarkReadMeta: MonkeyUserScript = {
   author: 'roflsunriz',
   match: ['https://mail.yahoo.co.jp/*'],
   grant: [],
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=mail.yahoo.co.jp',
+  icon: userscriptIcons.yahooMail,
   'run-at': 'document-end',
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/yahoo-mail-mark-read.meta.js',
@@ -736,7 +707,7 @@ const yahooMailMarkReadMeta: MonkeyUserScript = {
 const youtubeOldestPlayerMeta: MonkeyUserScript = {
   name: 'youtube-oldest-player',
   namespace: 'youtubeOldestPlayer',
-  version: '1.0.1',
+  version: '1.0.2',
   description: 'チャンネルの動画を古い順に取得し、同じタブで連続再生',
   author: 'roflsunriz',
   match: ['https://www.youtube.com/*'],
@@ -745,6 +716,7 @@ const youtubeOldestPlayerMeta: MonkeyUserScript = {
   'inject-into': 'page',
   'run-at': 'document-start',
   noframes: true,
+  icon: userscriptIcons.youtube,
   updateURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/youtube-oldest-player.meta.js',
   downloadURL:
@@ -764,7 +736,7 @@ const youtubeInfoCopierMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/youtube-info-copier.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/youtube-info-copier.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=youtube.com',
+  icon: userscriptIcons.youtube,
 };
 
 const youtubeUiModifierMeta: MonkeyUserScript = {
@@ -785,7 +757,7 @@ const youtubeUiModifierMeta: MonkeyUserScript = {
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/youtube-ui-modifier.meta.js',
   downloadURL:
     'https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/youtube-ui-modifier.user.js',
-  icon: 'https://www.google.com/s2/favicons?sz=64&domain=youtube.com',
+  icon: userscriptIcons.youtube,
 };
 
 // ============================================================================

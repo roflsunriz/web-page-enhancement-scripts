@@ -15,7 +15,7 @@ const source = await readFile(
   new URL("../dist/gif-direct-link-copier.user.js", import.meta.url),
   "utf8",
 );
-assert.match(source, /@version\s+1\.0\.0/);
+assert.match(source, /@version\s+1\.0\.1/);
 assert.match(source, /@noframes/);
 assert.match(
   source,

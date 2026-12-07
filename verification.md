@@ -1,5 +1,12 @@
 # 検証手順と対策
 
+## アイコン追加と共通化（2026-12-08）
+
+- `vite.config.ts` に分散していた `@icon` 定義を `scripts/userscript-icons.ts` の `userscriptIcons` へ集約し、全32スクリプトが同じ定義を参照するようにした。faviconは `createFaviconIcon(domain)`、専用アイコンは `createSvgDataIcon(svg)` で生成する。
+- `auto-page-reload` 1.3.1、`youtube-oldest-player` 1.0.2、`chat-gpt-notify` 2.2.2、`gif-direct-link-copier` 1.0.1、`video-swipe-fullscreen` 1.0.2でアイコンを設定した。`chat-gpt-notify` の旧指定 `https://chat.openai.com/favicon.ico` は404のため、`google.com/s2` の現行faviconへ変更した（完了通知の画像も同じ定数を共有するため同時に修正）。
+- 専用SVGアイコンは、`data:` URLとしてChromeで64・48・32・16pxの4サイズと明暗背景に描画し、読めることを確認した。faviconは取得結果が200（image/png）であることを確認した。
+- lint、型検査、全ビルド、全テストを実行する。実機のTampermonkeyでは更新後にスクリプト一覧の表示を確認する。
+
 ## リポジトリ 2.18.1（2026-12-08）
 
 - `bun audit` で検出したcross-spawn 7.0.6の3件（critical 1、high 2）を、`bun audit fix` で互換範囲内の7.1.1へ更新して解消した。再実行で脆弱性0件を確認した。

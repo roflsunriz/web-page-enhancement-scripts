@@ -1,4 +1,5 @@
-const CHATGPT_FAVICON_URL = "https://chat.openai.com/favicon.ico";
+const CHATGPT_FAVICON_URL =
+  "https://www.google.com/s2/favicons?sz=64&domain=chatgpt.com";
 const CHATGPT_SOUND_SAMPLE_URL = "https://example.com/sound.mp3";
 
 const NICOVIDEO_BASE_URL = "https://www.nicovideo.jp";

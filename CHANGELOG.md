@@ -18,6 +18,36 @@
 
 - 監査・lint・型検査・テスト・ビルドをfail-fast matrixへ分割し、Bun依存キャッシュと重複CI取消しで品質確認を並列化した。
 
+## [gif-direct-link-copier 1.0.1] - 2026-12-08
+
+### Added
+
+- Tampermonkeyのスクリプト一覧で識別しやすいよう、アニメーション画像を示す専用アイコンを追加した。
+
+## [video-swipe-fullscreen 1.0.2] - 2026-12-08
+
+### Added
+
+- Tampermonkeyのスクリプト一覧で識別しやすいよう、上スワイプと動画画面を示す専用アイコンを追加した。
+
+## [auto-page-reload 1.3.1] - 2026-12-08
+
+### Added
+
+- Tampermonkeyのスクリプト一覧で識別しやすいよう、再読み込みを表す専用アイコンを追加した。
+
+## [chat-gpt-notify 2.2.2] - 2026-12-08
+
+### Fixed
+
+- Tampermonkeyのアイコンが参照先URLの404で表示されないため、現行のChatGPTのfaviconへ変更した。完了通知の画像も同じ404のURLを使っていたため、同じfaviconへそろえた。
+
+## [youtube-oldest-player 1.0.2] - 2026-12-08
+
+### Added
+
+- Tampermonkeyのスクリプト一覧で識別しやすいよう、YouTubeのfaviconをアイコンに設定した。
+
 ## [リポジトリ 2.18.1] - 2026-12-08
 
 ### Security

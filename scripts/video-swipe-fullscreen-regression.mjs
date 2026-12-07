@@ -10,7 +10,7 @@ const nicoSource = await readFile(
   new URL("../dist/nico-mobile-swipe-fullscreen.user.js", import.meta.url),
   "utf8",
 );
-assert.match(source, /@version\s+1\.0\.1/);
+assert.match(source, /@version\s+1\.0\.2/);
 assert.match(source, /@grant\s+GM_registerMenuCommand/);
 assert.doesNotMatch(source, /@noframes/);
 assert.match(
