@@ -14,7 +14,7 @@ web-page-enhancement-scripts
 ----------------------
 Tampermonkeyを導入したブラウザでリンクを開くと、インストール画面が表示されます。内容を確認してインストールしてください。
 
-- [auto-page-reload](https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/auto-page-reload.user.js) — Amazonの配送状況とAbliterationの請求・アクティビティ画面を指定間隔で再読み込みします。
+- [auto-page-reload](https://raw.githubusercontent.com/roflsunriz/web-page-enhancement-scripts/refs/heads/main/dist/auto-page-reload.user.js) — Amazonの配送状況、Abliterationの請求・アクティビティ、RefuselessとLutheosの請求画面を指定間隔で再読み込みします。
 - [apkcube-direct-download](https://github.com/roflsunriz/web-page-enhancement-scripts/raw/refs/heads/main/dist/apkcube-direct-download.user.js) — Google Play のアプリ詳細ページ上でAPKCubeの拒否を先回り確認します。通常はAPKCubeの推奨構成・Universal APKS・詳細指定を表示し、拒否対象なら同じpackage IDを確認できたAPKPure、Uptodown、APKMirrorの順で代替配布元へ直接進みます。
 - [bilibili-jp-localize](https://github.com/roflsunriz/web-page-enhancement-scripts/raw/refs/heads/main/dist/bilibili-jp-localize.user.js)
 - [chatgpt-notify](https://github.com/roflsunriz/web-page-enhancement-scripts/raw/refs/heads/main/dist/chatgpt-notify.user.js)

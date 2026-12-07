@@ -9,6 +9,8 @@ const source = await readFile(
 const matches = [...source.matchAll(/^\/\/ @match\s+(\S+)/gm)].map((m) => m[1]);
 assert.deepEqual(matches.sort(), [
   "https://abliteration.ai/*",
+  "https://lutheos.com/*",
+  "https://refuseless.com/*",
   "https://www.amazon.co.jp/*",
 ]);
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -69,6 +71,8 @@ try {
   for (const [initial, target] of [
     ["https://abliteration.ai/home", "/console/billing"],
     ["https://abliteration.ai/settings", "/console/activity"],
+    ["https://refuseless.com/dashboard", "/console/billing"],
+    ["https://lutheos.com/dashboard", "/billing"],
     [
       "https://www.amazon.co.jp/your-orders/orders",
       "/progress-tracker/package?orderId=fixture",
@@ -105,6 +109,8 @@ try {
   }
   for (const url of [
     "https://www.amazon.co.jp/progress-tracker/package?orderId=fixture",
+    "https://refuseless.com/console/billing",
+    "https://lutheos.com/billing",
     "https://abliteration.ai/console/billing",
     "https://abliteration.ai/console/activity",
   ]) {

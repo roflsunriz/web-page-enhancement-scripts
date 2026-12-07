@@ -18,6 +18,12 @@
 
 - 監査・lint・型検査・テスト・ビルドをfail-fast matrixへ分割し、Bun依存キャッシュと重複CI取消しで品質確認を並列化した。
 
+## [auto-page-reload 1.3.0] - 2026-12-08
+
+### Added
+
+- 対象ページにRefuselessの請求画面（`https://refuseless.com/console/billing`）とLutheosの請求画面（`https://lutheos.com/billing`）を追加した。同じドメインの別ページから遷移した場合も再読み込みを開始する。
+
 ## [twitter-native-context-menu 1.0.0] - 2026-10-30
 
 ### Added

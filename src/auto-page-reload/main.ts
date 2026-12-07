@@ -27,17 +27,19 @@ const saved: unknown = GM_getValue(key, 60);
 let interval = isInterval(saved) ? saved : 60;
 if (!isInterval(saved)) GM_setValue(key, interval);
 
+// Exact pages to reload; other routes on the same host must stay idle.
+const targetPaths: Readonly<Record<string, readonly string[]>> = {
+  "www.amazon.co.jp": ["/progress-tracker/package"],
+  "abliteration.ai": ["/console/billing", "/console/activity"],
+  "refuseless.com": ["/console/billing"],
+  "lutheos.com": ["/billing"],
+};
+
 const target = (): string | null => {
   const { hostname, pathname, protocol } = window.location;
   if (protocol !== "https:") return null;
-  if (
-    (hostname === "www.amazon.co.jp" &&
-      pathname === "/progress-tracker/package") ||
-    (hostname === "abliteration.ai" &&
-      (pathname === "/console/billing" || pathname === "/console/activity"))
-  )
-    return `${hostname}${pathname}`;
-  return null;
+  if (!targetPaths[hostname]?.includes(pathname)) return null;
+  return `${hostname}${pathname}`;
 };
 
 let current = target();
