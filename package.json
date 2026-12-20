@@ -1,7 +1,7 @@
 {
   "name": "web-page-enhancement-scripts",
-  "version": "2.18.2",
-  "packageManager": "bun@1.3.8",
+  "version": "2.18.3",
+  "packageManager": "bun@1.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -48,8 +48,9 @@
     "dev:youtube-oldest-player": "vite --mode youtube-oldest-player",
     "test:youtube-oldest-player": "bun test src/youtube-oldest-player/model.test.mjs && node scripts/youtube-oldest-player-regression.mjs",
     "dev:youtube-ui-modifier": "vite --mode youtube-ui-modifier",
-    "format": "prettier --write src/**/*.ts",
-    "lint": "eslint src/**/*.ts",
+    "format": "bun fmt \"src/**/*.ts\"",
+    "format:check": "bun fmt --check \"src/**/*.ts\"",
+    "lint": "bun lint --no-script \"src/**/*.ts\"",
     "preview": "vite preview",
     "test": "bun run test:d-anime-watch-v4 && bun run test:auto-page-reload && bun run test:twitter-native-context-menu && bun run test:youtube-oldest-player && bun run test:apkcube-direct-download && bun test src/gif-direct-link-copier/extract.test.mjs src/bilibili-jp-localize/dictionary.test.mjs src/bilibili-jp-localize/font.test.mjs src/d-anime/services/settings-migration.test.mjs src/d-anime/controllers/comment-loading-policy.test.mjs src/twitter-thread-copier/model-catalog.test.mjs src/twitter-thread-copier/provider-settings.test.mjs src/yahoo-mail-ad-cleaner/selectors.test.mjs src/nico-mobile-swipe-fullscreen/gesture.test.mjs src/nico-player-premium-controls/eligibility.test.mjs && bun scripts/verify-d-anime-cf-ranking-settings.mjs && bun scripts/research-d-anime-switch-handler.mjs && node scripts/nicomanga-image-collection-regression.mjs && node scripts/youtube-ui-modifier-regression.mjs && node scripts/nico-mobile-swipe-fullscreen-regression.mjs && node scripts/video-swipe-fullscreen-regression.mjs && node scripts/nico-player-premium-controls-regression.mjs && node scripts/nico-player-premium-controls-regression.mjs --with-swipe && node scripts/gif-direct-link-copier-regression.mjs && bun run check:d-anime-version",
     "type-check": "tsc --noEmit",
@@ -75,19 +76,15 @@
     "picomatch": "4.0.4"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/greasemonkey": "^4.0.7",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/tampermonkey": "^5.5.0",
-    "eslint": "^10.15.0",
     "playwright": "^1.65.1",
-    "prettier": "^3.10.1",
     "react-refresh": "^0.19.0",
     "systemjs": "^6.15.1",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
+    "typescript": "^7.1.0",
     "vite": "^8.3.8",
     "vite-plugin-monkey": "^8.1.1",
     "zod": "^4.6.7"

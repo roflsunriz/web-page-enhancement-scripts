@@ -14,6 +14,8 @@
 
 ### Changed
 
+- 開発基盤をTypeScript 7.1系とBun 1.5.0へ更新し、ESLint／PrettierをBunネイティブlint／formatへ移行した。Vite設定をnative config loader互換の拡張子付きimportへ修正し、実行時の挙動は維持した。
+
 - GitHub Actions の月間利用時間を抑えるため、Dependabot version update と自動マージを毎週・即時処理から毎月28日（Asia/Tokyo）の月末一括処理へ変更した。
 
 - 監査・lint・型検査・テスト・ビルドをfail-fast matrixへ分割し、Bun依存キャッシュと重複CI取消しで品質確認を並列化した。

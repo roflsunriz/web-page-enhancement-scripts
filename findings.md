@@ -1,5 +1,6 @@
 # 調査知見
 
+- 2026-12-20: TypeScript 7.1.2とBun 1.5.0へ移行し、ESLint／PrettierをBunネイティブlint／formatへ置換した。Vite configのローカルTypeScript importは`.js`拡張子で宣言してnative config loader警告を解消した。全build、native lint／format・型検査・統合test・監査が成功した。
 - X/Twitterの右クリック復元は、`document-start` で `window` のcaptureに `contextmenu` を登録し、伝播だけを止める。`preventDefault()` はブラウザ標準メニューも止めるため使わない。[MDNのイベント説明](https://developer.mozilla.org/ja/docs/Web/API/Element/contextmenu_event)と[伝播停止の説明](https://developer.mozilla.org/en-US/docs/Web/API/Event/stopImmediatePropagation)を参照。Firefox 159とTampermonkey 5.5.0の分離環境で配布物を実際に導入し、抑止を模したリスナーより先に動くことを確認した（2026-10-30）。ログイン済みXの現象は未再現のため、サイト側が `contextmenu` 以外で抑止する場合や先行する別拡張との競合は実環境で再確認する。
 - TypeScript 7.0.2は既存のJavaScript compiler APIを提供せず、typescript-eslintはそのAPIに依存する。[TypeScript公式説明](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)と[本リポジトリのPR #9](https://github.com/roflsunriz/web-page-enhancement-scripts/pull/9)での7系ignoreを確認した（2026-10-30）。互換性のある6系を維持し、7系対応時はlintと型検査の両方を確認する。
 

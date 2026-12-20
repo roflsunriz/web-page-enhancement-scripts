@@ -1,5 +1,10 @@
 # 検証手順と対策
 
+## 2026-12-20: TypeScript 7.1・Bun 1.5への移行
+
+- Bun 1.5.0とTypeScript 7.1.2でnative lint／format、型検査、全userscript build、既存の統合test、依存監査を実行して成功した。Vite configのnative loader警告も解消した。
+- 実サイトに対する新たなユーザー操作や配布物の公開は実施していない。統合testの既存fixture・隔離browser検証だけを実行した。
+
 ## アイコン追加と共通化（2026-12-08）
 
 - `vite.config.ts` に分散していた `@icon` 定義を `scripts/userscript-icons.ts` の `userscriptIcons` へ集約し、全32スクリプトが同じ定義を参照するようにした。faviconは `createFaviconIcon(domain)`、専用アイコンは `createSvgDataIcon(svg)` で生成する。

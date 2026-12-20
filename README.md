@@ -1,7 +1,7 @@
 web-page-enhancement-scripts
 ================================
 [![CI](https://github.com/roflsunriz/web-page-enhancement-scripts/actions/workflows/release.yaml/badge.svg)](https://github.com/roflsunriz/web-page-enhancement-scripts/actions/workflows/release.yaml)
-[![Lint](https://img.shields.io/badge/lint-ESLint-blue?logo=eslint&logoColor=white)](https://eslint.org/)
+[![Lint](https://img.shields.io/badge/lint-Bun%201.5-f9f1e1?logo=bun&logoColor=black)](https://bun.sh/docs/lint)
 [![TypeScript](https://img.shields.io/badge/types-TypeScript-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/roflsunriz/web-page-enhancement-scripts/pulls)
